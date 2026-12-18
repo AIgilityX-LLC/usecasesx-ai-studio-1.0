@@ -10,6 +10,9 @@
 
 ## Open
 
+- [x] Diagnose Explore Repository failure and replace raw service errors with a retryable message.
+- [ ] Restore the original repository connection, not replacement tables or data — original data host does not resolve; awaits reactivation and reconnection of that service.
+
 - [x] Readiness page: named, expiring pilot-evidence waiver panel (grant / retire, audit-logged) so the launch decision can read "conditional go" without faking evidence
 
 - [ ] Enrol 15-25 real pilot participants (invite → onboarding intake → ≥1 checkpoint) so the pilot evidence gate scores — needs the real roster from the user

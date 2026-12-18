@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState, useEffect } from "react";
 import { z } from "zod";
@@ -201,11 +201,29 @@ export const Route = createFileRoute("/_app/repository")({
   },
 
   component: Page,
-  errorComponent: ({ error }) => (
-    <div className="p-12 text-center text-destructive">{(error as Error).message}</div>
-  ),
+  errorComponent: RepositoryError,
   notFoundComponent: () => <div className="p-12 text-center">Not found</div>,
 });
+
+function RepositoryError({ reset }: { reset: () => void }) {
+  const router = useRouter();
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-12">
+      <ErrorState
+        title="Repository temporarily unavailable"
+        description="We cannot reach the use case repository right now. Please try again. If this continues, the repository connection needs to be restored by an administrator."
+        onRetry={() => {
+          void router.invalidate().then(reset);
+        }}
+        action={
+          <Link to="/" className="text-sm underline">
+            Back to home
+          </Link>
+        }
+      />
+    </div>
+  );
+}
 
 function Page() {
   const { data: tax } = useSuspenseQuery(taxQ);
