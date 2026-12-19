@@ -108,10 +108,10 @@ function toRow(input: BenefitInput) {
     evidence_links: JSON.parse(JSON.stringify(input.evidenceLinks ?? [])) as Json,
     state: input.state,
     verification_method: input.verificationMethod,
-    erp_verification_status: input.erpVerificationStatus ?? "not_configured",
+    // erp_verification_status / erp_last_verified_at are deliberately not sent:
+    // only the server-side reconciliation workflow may set them.
     erp_system: input.erpSystem?.trim() || null,
     erp_reference: input.erpReference?.trim() || null,
-    erp_last_verified_at: input.erpLastVerifiedAt,
     notes: input.notes?.trim() || null,
   };
 }

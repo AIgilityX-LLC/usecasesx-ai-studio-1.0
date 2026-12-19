@@ -140,3 +140,67 @@ export async function recordDeliveryOutcome(
     },
   ]);
 }
+
+/** How long after capture the visitor's own browser may trigger the first email. */
+export const FIRST_CONFIRMATION_WINDOW_MS = 15 * 60 * 1000;
+
+/** Escapes LIKE wildcards so an email is matched literally (case-insensitive). */
+export function literalLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+}
+
+export interface ClaimedLead {
+  id: string;
+  fullName: string;
+  email: string;
+  referenceId: string;
+  triggerCase: string;
+  interestArea: string | null;
+}
+
+/**
+ * Atomically claims the first confirmation attempt for a just-captured lead.
+ * Succeeds once per lead and only shortly after capture; returns null for an
+ * unknown lead, an older lead, or one whose first attempt was already claimed.
+ * The returned details come from the stored row, never from the caller.
+ */
+export async function claimFirstLeadConfirmation(
+  supabase: Client,
+  input: { referenceId: string; email: string; now?: Date },
+): Promise<ClaimedLead | null> {
+  const now = input.now ?? new Date();
+  const { data, error } = await supabase
+    .from("lead_captures")
+    .update({
+      confirmation_attempts: 1,
+      confirmation_last_attempt_at: now.toISOString(),
+    })
+    .eq("reference_id", input.referenceId)
+    .ilike("email", literalLikePattern(input.email))
+    .eq("confirmation_attempts", 0)
+    .gte("created_at", new Date(now.getTime() - FIRST_CONFIRMATION_WINDOW_MS).toISOString())
+    .select("id, full_name, email, reference_id, cta, interest_area");
+  if (error) {
+    console.warn("[usecasex:leads] confirmation claim failed", error.message);
+    return null;
+  }
+  const row = (data ?? [])[0] as
+    | {
+        id: string;
+        full_name: string;
+        email: string;
+        reference_id: string;
+        cta: string | null;
+        interest_area: string | null;
+      }
+    | undefined;
+  if (!row) return null;
+  return {
+    id: row.id,
+    fullName: row.full_name,
+    email: row.email,
+    referenceId: row.reference_id,
+    triggerCase: row.cta ?? "",
+    interestArea: row.interest_area,
+  };
+}

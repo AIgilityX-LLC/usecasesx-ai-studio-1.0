@@ -61,7 +61,7 @@ export const BUCKET_POLICIES: Record<StorageBucket, BucketPolicy> = {
     maxBytes: 10 * 1024 * 1024,
     mimeTypes: DOCUMENT_MIMES,
     extensions: DOCUMENT_EXTS,
-    signedUrlTtlSeconds: 60,
+    signedUrlTtlSeconds: 30,
   },
   avatars: {
     maxBytes: 2 * 1024 * 1024,
@@ -84,13 +84,13 @@ export const BUCKET_POLICIES: Record<StorageBucket, BucketPolicy> = {
       "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     ],
     extensions: ["pdf", "png", "jpg", "jpeg", "csv", "txt", "xlsx", "docx", "pptx"],
-    signedUrlTtlSeconds: 90,
+    signedUrlTtlSeconds: 30,
   },
   "evidence-items": {
     maxBytes: 15 * 1024 * 1024,
     mimeTypes: DOCUMENT_MIMES,
     extensions: DOCUMENT_EXTS,
-    signedUrlTtlSeconds: 60,
+    signedUrlTtlSeconds: 30,
   },
   "studio-canvas": {
     maxBytes: 25 * 1024 * 1024,

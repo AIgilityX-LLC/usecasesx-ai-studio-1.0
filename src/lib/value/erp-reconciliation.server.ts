@@ -199,3 +199,43 @@ export async function reconcileBenefits(
 
   return summary;
 }
+
+/**
+ * User-triggered reconciliation. The caller's own client decides which use
+ * cases are in scope (row-level access), then the privileged client applies the
+ * server decision rule to exactly those — members can never write a
+ * verification status themselves.
+ */
+export async function reconcileBenefitsForUser(
+  userClient: Client,
+  adminClient: Client,
+  options: ReconcileOptions = {},
+): Promise<ReconciliationSummary> {
+  let scope = userClient
+    .from("use_case_benefits")
+    .select("use_case_id")
+    .not("erp_system", "is", null)
+    .limit(2000);
+  if (options.useCaseIds?.length) {
+    scope = scope.in("use_case_id", [...new Set(options.useCaseIds)]);
+  }
+  const { data, error } = await scope;
+  if (error) throw new Error(error.message);
+  const useCaseIds = [
+    ...new Set(((data ?? []) as { use_case_id: string }[]).map((r) => r.use_case_id)),
+  ];
+  if (useCaseIds.length === 0) {
+    // Nothing the caller can access: never fall through to an unscoped run.
+    return {
+      enabled: erpVerificationEnabled(),
+      examined: 0,
+      changed: 0,
+      verified: 0,
+      failed: 0,
+      pending: 0,
+      ranAt: new Date().toISOString(),
+      changes: [],
+    };
+  }
+  return reconcileBenefits(adminClient, { ...options, useCaseIds });
+}

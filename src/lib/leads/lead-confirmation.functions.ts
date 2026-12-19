@@ -13,43 +13,42 @@ const Input = z.object({
 });
 
 /**
- * Sends the confirmation email for a captured lead (waitlist or advisor).
+ * Sends the confirmation email for a freshly captured lead (waitlist or advisor).
  *
- * The recipient is never taken from the browser as a free-form target: the
- * address is validated here and the template is fixed per flow, so this cannot
- * be used as a generic mail relay.
+ * The caller only identifies the lead (reference code + email). Recipient, name
+ * and template all come from the stored lead, and the first attempt is claimed
+ * atomically, so this can neither be used as a mail relay nor to rewrite the
+ * follow-up record of an existing lead: once claimed, later calls do nothing.
  */
 export const sendLeadConfirmation = createServerFn({ method: "POST" })
   .inputValidator((d) => Input.parse(d))
   .handler(async ({ data }) => {
-    const { deliverLeadConfirmation } = await import("@/lib/leads/lead-confirmation.server");
-    const result = await deliverLeadConfirmation(data);
-    // Record the first delivery attempt so admins see pending/failed leads and
-    // the retry pass can pick them up. Privileged client is used because the
-    // capture itself is anonymous; the row is located by its reference code and
-    // only delivery-status columns are written.
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: lead } = await supabaseAdmin
-        .from("lead_captures")
-        .select("id, confirmation_attempts")
-        .eq("reference_id", data.referenceId)
-        .ilike("email", data.email)
-        .maybeSingle();
-      // Only the first attempt for a freshly captured lead is recorded here;
-      // retries and status changes belong to the authenticated admin paths.
-      if (lead && (lead.confirmation_attempts ?? 0) === 0) {
-        const { recordDeliveryOutcome } = await import("@/lib/leads/lead-confirmation.server");
-        await recordDeliveryOutcome(supabaseAdmin, {
-          leadId: lead.id,
-          attempts: (lead.confirmation_attempts ?? 0) + 1,
-          result,
-          actorLabel: "system",
-          correlationId: data.referenceId,
-        });
-      }
+      const { claimFirstLeadConfirmation, deliverLeadConfirmation, recordDeliveryOutcome } =
+        await import("@/lib/leads/lead-confirmation.server");
+      const lead = await claimFirstLeadConfirmation(supabaseAdmin, {
+        referenceId: data.referenceId,
+        email: data.email,
+      });
+      if (!lead) return { sent: false, reason: "not_available" };
+      const result = await deliverLeadConfirmation({
+        fullName: lead.fullName,
+        email: lead.email,
+        referenceId: lead.referenceId,
+        triggerCase: lead.triggerCase,
+        interestArea: lead.interestArea,
+      });
+      await recordDeliveryOutcome(supabaseAdmin, {
+        leadId: lead.id,
+        attempts: 1,
+        result,
+        actorLabel: "system",
+        correlationId: lead.referenceId,
+      });
+      return result;
     } catch (error) {
-      console.warn("[usecasex:leads] delivery status not recorded", error);
+      console.warn("[usecasex:leads] confirmation not sent", error);
+      return { sent: false, reason: "delivery_failed" };
     }
-    return result;
   });
