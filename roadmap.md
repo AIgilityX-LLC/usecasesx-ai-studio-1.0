@@ -12,7 +12,7 @@
 
 - [x] Diagnose Explore Repository failure and replace raw service errors with a retryable message.
 - [x] Restore the saved generated schema definitions after the empty Cloud binding overwrote them; preview typecheck passes without changing live data.
-- [ ] Restore the original repository connection, not replacement tables or data — original data host does not resolve; awaits reactivation and reconnection of that service.
+- [ ] Restore the catalogue — user confirmed "Global AI Use Case Repository" is the working original; its data service cannot be attached or read from this project, so awaiting the user's choice: export from that project and import here, or rebuild from docs/migration/full-schema.sql + scripts/seed.
 
 - [x] Readiness page: named, expiring pilot-evidence waiver panel (grant / retire, audit-logged) so the launch decision can read "conditional go" without faking evidence
 
