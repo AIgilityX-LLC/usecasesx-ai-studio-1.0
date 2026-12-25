@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { CatalogueUnavailable } from "@/components/usecasex/CatalogueUnavailable";
 import { listUseCases } from "@/lib/use-cases.functions";
 import { SEGMENTS, getSegment, sectorsForSegment } from "@/lib/segments";
 import { UseCaseCard, type UseCaseCardData } from "@/components/UseCaseCard";
@@ -58,7 +59,7 @@ function DiscoverPage() {
   const industries = a.sector ? [a.sector] : (seg?.industries ?? []);
   const complexity = a.budget === "low" ? ["Low"] : a.budget === "medium" ? ["Low", "Medium"] : [];
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["discover", industries, a.maturity, complexity],
     queryFn: () =>
       listUseCases({
@@ -187,6 +188,8 @@ function DiscoverPage() {
               <div className="mt-6">
                 <CardSkeleton />
               </div>
+            ) : isError ? (
+              <CatalogueUnavailable className="mt-6" onRetry={() => void refetch()} />
             ) : cases.length === 0 ? (
               <p className="mt-6 text-muted-foreground">
                 No exact matches — try broadening your answers or explore the full repository.

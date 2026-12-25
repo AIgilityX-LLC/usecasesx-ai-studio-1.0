@@ -6,6 +6,7 @@ import { UseCaseCard, type UseCaseCardData } from "@/components/UseCaseCard";
 import { PageHero } from "@/components/usecasex/PageHero";
 import { CtaTriad } from "@/components/usecasex/CtaTriad";
 import { MissingDataFallback } from "@/components/MissingDataFallback";
+import { CatalogueRouteError, CatalogueUnavailable } from "@/components/usecasex/CatalogueUnavailable";
 import { CardSkeleton } from "@/components/LoadingSkeleton";
 
 export const Route = createFileRoute("/_app/sectors/$sector")({
@@ -26,9 +27,7 @@ export const Route = createFileRoute("/_app/sectors/$sector")({
     if (!getSector(params.sector)) throw notFound();
   },
   component: SectorPage,
-  errorComponent: ({ error }) => (
-    <MissingDataFallback title="Sector failed to load" reason={(error as Error).message} />
-  ),
+  errorComponent: CatalogueRouteError,
   notFoundComponent: () => <MissingDataFallback title="Sector not found" />,
 });
 
@@ -37,7 +36,7 @@ function SectorPage() {
   const sec = getSector(sector)!;
   const parentSegments = SEGMENTS.filter((s) => s.industries.includes(sec.slug));
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["sector-cases", sec.slug],
     queryFn: () => listUseCases({ data: { industries: [sec.slug], limit: 30, sort: "impact" } }),
     staleTime: 60_000,
@@ -96,6 +95,8 @@ function SectorPage() {
           <div className="mt-6">
             <CardSkeleton />
           </div>
+        ) : isError ? (
+          <CatalogueUnavailable className="mt-6" onRetry={() => void refetch()} />
         ) : cases.length === 0 ? (
           <p className="mt-6 text-muted-foreground">No published use cases in this sector yet.</p>
         ) : (

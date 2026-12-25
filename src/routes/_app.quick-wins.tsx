@@ -6,7 +6,7 @@ import { SEGMENTS, getSegment } from "@/lib/segments";
 import { industrySlugsOf, segmentsForIndustries } from "@/lib/usecasex.derive";
 import { PageHero } from "@/components/usecasex/PageHero";
 import { CtaTriad } from "@/components/usecasex/CtaTriad";
-import { MissingDataFallback } from "@/components/MissingDataFallback";
+import { CatalogueRouteError, CatalogueUnavailable } from "@/components/usecasex/CatalogueUnavailable";
 import { trackModuleEvent } from "@/lib/module-analytics";
 
 export const Route = createFileRoute("/_app/quick-wins")({
@@ -23,9 +23,7 @@ export const Route = createFileRoute("/_app/quick-wins")({
     ],
   }),
   component: QuickWinsPage,
-  errorComponent: ({ error }) => (
-    <MissingDataFallback title="Matrix failed to load" reason={(error as Error).message} />
-  ),
+  errorComponent: CatalogueRouteError,
 });
 
 type Q = "quick-wins" | "strategic-bets" | "easy-extras" | "moonshots";
@@ -144,7 +142,7 @@ function QuickWinsPage() {
   const [segment, setSegment] = useState<string>("all");
   const [active, setActive] = useState<Q | "all">("all");
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["quick-wins"],
     queryFn: () => listUseCases({ data: { limit: 120, sort: "impact" } }),
     staleTime: 60_000,
@@ -297,6 +295,10 @@ function QuickWinsPage() {
             {isLoading ? (
               <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
                 Loading…
+              </div>
+            ) : isError ? (
+              <div className="absolute inset-0 grid place-items-center p-4">
+                <CatalogueUnavailable onRetry={() => void refetch()} />
               </div>
             ) : visible.length === 0 ? (
               <div className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground">

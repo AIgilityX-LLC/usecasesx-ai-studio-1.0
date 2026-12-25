@@ -320,6 +320,11 @@ export function NavCommandTrigger({ className }: { className?: string }) {
         />
         <CommandList>
           {showEmpty ? <CommandEmpty>No results found.</CommandEmpty> : null}
+          {useCasesQuery.isError ? (
+            <p role="status" className="px-3 py-2 text-xs text-muted-foreground">
+              Use case search is temporarily unavailable.
+            </p>
+          ) : null}
 
           {navigation.length > 0 ? (
             <CommandGroup heading="Navigation">

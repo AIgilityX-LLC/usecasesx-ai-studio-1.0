@@ -14,6 +14,7 @@ import { compareStore } from "@/lib/usecasex.compare.store";
 import { getUseCase } from "@/lib/use-cases.functions";
 import { trackModuleEvent } from "@/lib/module-analytics";
 import { MissingDataFallback } from "@/components/MissingDataFallback";
+import { CatalogueRouteError, CatalogueUnavailable } from "@/components/usecasex/CatalogueUnavailable";
 import { PageHero } from "@/components/usecasex/PageHero";
 
 const searchSchema = z.object({
@@ -34,9 +35,7 @@ export const Route = createFileRoute("/_app/compare")({
   }),
   validateSearch: searchSchema,
   component: ComparePage,
-  errorComponent: ({ error }) => (
-    <MissingDataFallback title="Compare view failed to load" reason={(error as Error).message} />
-  ),
+  errorComponent: CatalogueRouteError,
   notFoundComponent: () => <MissingDataFallback title="Nothing to compare" />,
 });
 
@@ -110,6 +109,16 @@ function ComparePage() {
     return (
       <div className="mx-auto max-w-3xl px-6 py-20 text-center text-muted-foreground">
         Loading comparison…
+      </div>
+    );
+  }
+
+  // Lookups failed outright: say the catalogue is unreachable instead of
+  // claiming the compared use cases no longer exist.
+  if (allSettled && items.length === 0 && results.some((r) => r.isError)) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-12">
+        <CatalogueUnavailable onRetry={() => results.forEach((r) => void r.refetch())} />
       </div>
     );
   }

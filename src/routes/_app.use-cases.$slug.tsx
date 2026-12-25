@@ -5,6 +5,7 @@ import { z } from "zod";
 import { trackCTAEvent } from "@/lib/usecasex.tracking";
 import { LeadCaptureModal } from "@/components/LeadCaptureModal";
 import { MissingDataFallback } from "@/components/MissingDataFallback";
+import { CatalogueRouteError } from "@/components/usecasex/CatalogueUnavailable";
 import { CompareToggle } from "@/components/usecasex/CompareTray";
 import { AddToCollectionButton } from "@/components/AddToCollectionButton";
 import { RatingWidget } from "@/components/usecasex/RatingWidget";
@@ -184,9 +185,7 @@ export const Route = createFileRoute("/_app/use-cases/$slug")({
     };
   },
   component: UseCaseDetailPage,
-  errorComponent: ({ error }) => (
-    <MissingDataFallback title="Use case failed to load" reason={(error as Error).message} />
-  ),
+  errorComponent: CatalogueRouteError,
   notFoundComponent: () => (
     <MissingDataFallback
       title="Use case not available"
