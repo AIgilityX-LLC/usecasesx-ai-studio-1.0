@@ -6,7 +6,10 @@ import { SEGMENTS, getSegment } from "@/lib/segments";
 import { industrySlugsOf, segmentsForIndustries } from "@/lib/usecasex.derive";
 import { PageHero } from "@/components/usecasex/PageHero";
 import { CtaTriad } from "@/components/usecasex/CtaTriad";
-import { CatalogueRouteError, CatalogueUnavailable } from "@/components/usecasex/CatalogueUnavailable";
+import {
+  CatalogueRouteError,
+  CatalogueUnavailable,
+} from "@/components/usecasex/CatalogueUnavailable";
 import { trackModuleEvent } from "@/lib/module-analytics";
 
 export const Route = createFileRoute("/_app/quick-wins")({

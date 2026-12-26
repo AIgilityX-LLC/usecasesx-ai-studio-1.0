@@ -14,7 +14,10 @@ import { compareStore } from "@/lib/usecasex.compare.store";
 import { getUseCase } from "@/lib/use-cases.functions";
 import { trackModuleEvent } from "@/lib/module-analytics";
 import { MissingDataFallback } from "@/components/MissingDataFallback";
-import { CatalogueRouteError, CatalogueUnavailable } from "@/components/usecasex/CatalogueUnavailable";
+import {
+  CatalogueRouteError,
+  CatalogueUnavailable,
+} from "@/components/usecasex/CatalogueUnavailable";
 import { PageHero } from "@/components/usecasex/PageHero";
 
 const searchSchema = z.object({
@@ -115,7 +118,10 @@ function ComparePage() {
 
   // Lookups failed outright: say the catalogue is unreachable instead of
   // claiming the compared use cases no longer exist.
-  if (allSettled && items.length === 0 && results.some((r) => r.isError)) {
+  const lookupFailed = results.some(
+    (r) => r.isError && !/not found/i.test(r.error instanceof Error ? r.error.message : ""),
+  );
+  if (allSettled && items.length === 0 && lookupFailed) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12">
         <CatalogueUnavailable onRetry={() => results.forEach((r) => void r.refetch())} />

@@ -5,7 +5,10 @@ import { z } from "zod";
 import { trackCTAEvent } from "@/lib/usecasex.tracking";
 import { LeadCaptureModal } from "@/components/LeadCaptureModal";
 import { MissingDataFallback } from "@/components/MissingDataFallback";
-import { CatalogueRouteError } from "@/components/usecasex/CatalogueUnavailable";
+import {
+  CatalogueRouteError,
+  CatalogueUnavailable,
+} from "@/components/usecasex/CatalogueUnavailable";
 import { CompareToggle } from "@/components/usecasex/CompareTray";
 import { AddToCollectionButton } from "@/components/AddToCollectionButton";
 import { RatingWidget } from "@/components/usecasex/RatingWidget";
@@ -242,6 +245,15 @@ function UseCaseDetailPage() {
     return (
       <div className="mx-auto max-w-[1320px] px-6 py-20 text-center text-sm text-muted-foreground">
         Loading use case…
+      </div>
+    );
+  }
+  // A failed lookup is not a missing use case: say the catalogue is
+  // unreachable and offer a retry instead of "no longer exists".
+  if (detail.isError) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-12">
+        <CatalogueUnavailable onRetry={() => void detail.refetch()} />
       </div>
     );
   }

@@ -6,7 +6,10 @@ import { UseCaseCard, type UseCaseCardData } from "@/components/UseCaseCard";
 import { PageHero } from "@/components/usecasex/PageHero";
 import { CtaTriad } from "@/components/usecasex/CtaTriad";
 import { MissingDataFallback } from "@/components/MissingDataFallback";
-import { CatalogueRouteError, CatalogueUnavailable } from "@/components/usecasex/CatalogueUnavailable";
+import {
+  CatalogueRouteError,
+  CatalogueUnavailable,
+} from "@/components/usecasex/CatalogueUnavailable";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 
 export const Route = createFileRoute("/_app/segments/$segment")({
