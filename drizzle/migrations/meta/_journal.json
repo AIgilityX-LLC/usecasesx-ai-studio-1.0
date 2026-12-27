@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798391743536,
+      "tag": "0000_rebuild_tables_functions_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798391796150,
+      "tag": "0001_rebuild_triggers_policies_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798391848136,
+      "tag": "0002_rebuild_later_changes",
+      "breakpoints": true
+    }
+  ]
 }
