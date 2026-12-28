@@ -176,7 +176,7 @@ export const completeWizardFn = createServerFn({ method: "POST" })
         wizard_state: state,
         source_opportunity_id: row.source_opportunity_id ?? null,
         source_use_case_id: row.source_use_case_id ?? null,
-      } as unknown as Json,
+      } as unknown as NonNullable<Json>,
       note: data.note ?? null,
       created_by: userId,
     });
@@ -249,7 +249,7 @@ export const startWizardDraftFn = createServerFn({ method: "POST" })
         created_by: userId,
         owner_user_id: userId,
         source_use_case_id: data.sourceUseCaseId ?? null,
-        wizard_state: { opportunity: { title: data.title } } as unknown as Json,
+        wizard_state: { opportunity: { title: data.title } } as unknown as NonNullable<Json>,
         current_step: "opportunity",
       })
       .select("id")

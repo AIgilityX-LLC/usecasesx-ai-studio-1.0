@@ -103,7 +103,7 @@ export async function restoreEvidenceRevision(
 ): Promise<void> {
   const result = await supabase
     .from("use_case_benefits")
-    .update({ evidence_links: JSON.parse(JSON.stringify(items)) as Json })
+    .update({ evidence_links: JSON.parse(JSON.stringify(items)) as NonNullable<Json> })
     .eq("id", benefitId);
   if (result.error) throw normalizeError(result.error);
 }

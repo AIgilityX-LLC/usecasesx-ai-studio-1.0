@@ -105,7 +105,7 @@ function toRow(input: BenefitInput) {
     measurement_frequency: input.measurementFrequency,
     benefit_owner: input.benefitOwner?.trim() || null,
     evidence_source: input.evidenceSource?.trim() || null,
-    evidence_links: JSON.parse(JSON.stringify(input.evidenceLinks ?? [])) as Json,
+    evidence_links: JSON.parse(JSON.stringify(input.evidenceLinks ?? [])) as NonNullable<Json>,
     state: input.state,
     verification_method: input.verificationMethod,
     // erp_verification_status / erp_last_verified_at are deliberately not sent:
