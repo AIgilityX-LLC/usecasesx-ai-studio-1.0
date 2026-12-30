@@ -12,7 +12,10 @@
 
 - [x] Diagnose Explore Repository failure and replace raw service errors with a retryable message.
 - [x] Restore the saved generated schema definitions after the empty Cloud binding overwrote them; preview typecheck passes without changing live data.
-- [ ] Restore Explore Repository from the original Global AI Use Case Repository catalogue export, preserving source records and IDs. Export/import is authorized; awaiting CSV exports from the source project's chat, since cross-project checkout contains code but not live records. Do not use sample seed data as a replacement.
+- [x] Rebuilt the database on Lovable Cloud from the saved definitions (145 tables, access rules, 5 file buckets) and loaded the saved 180 curated use cases (owner's choice, 29 Dec 2026). Explore Repository, use case, Quick Wins, sector and segment pages verified signed-out.
+- [ ] Accounts, roles and pilot records did not carry over: recreate the super admin and any pilot seats on the new database (needs a password from the owner).
+- [ ] Curated public collections not loaded yet: they need an owner account to exist first.
+- [ ] Optional: import an export of the original catalogue additively if the owner uploads one.
 
 - [x] Readiness page: named, expiring pilot-evidence waiver panel (grant / retire, audit-logged) so the launch decision can read "conditional go" without faking evidence
 
