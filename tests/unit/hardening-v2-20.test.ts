@@ -20,6 +20,17 @@ import { localeDirection } from "@/lib/i18n/locale";
 import { canTransitionContent } from "@/lib/content-governance/model";
 
 describe("V2-20 security headers", () => {
+  it("allows managed Cloud auth, data and realtime without allowing arbitrary connections", () => {
+    const csp = SECURITY_HEADERS["Content-Security-Policy"] ?? "";
+    const connections =
+      csp.split(";").find((directive) => directive.trim().startsWith("connect-src")) ?? "";
+    expect(connections).toContain("https://*.lovable.cloud");
+    expect(connections).toContain("wss://*.lovable.cloud");
+    expect(connections.split(/\s+/)).not.toContain("*");
+    expect(connections.split(/\s+/)).not.toContain("https:");
+    expect(csp).toContain("form-action 'self'");
+  });
+
   it("sets CSP, frame deny, nosniff", () => {
     expect(SECURITY_HEADERS["X-Frame-Options"]).toBe("DENY");
     expect(SECURITY_HEADERS["X-Content-Type-Options"]).toBe("nosniff");

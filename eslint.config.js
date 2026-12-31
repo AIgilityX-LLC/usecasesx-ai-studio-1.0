@@ -10,6 +10,7 @@ export default tseslint.config(
     // Generated artefacts: Supabase types + the router tree are rewritten by
     // tooling and must not be reformatted by the lint gate.
     ignores: [
+      ".oj-cache",
       "dist",
       ".output",
       ".vinxi",

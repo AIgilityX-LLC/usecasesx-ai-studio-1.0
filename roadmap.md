@@ -2,6 +2,8 @@
 
 ## In progress
 
+- [ ] Test signed-in Studio, portfolio, pilot and administration with an isolated temporary account; fix failures and remove test records.
+
 - [x] Step-by-step P0/P1 harness page (`/administration/launch-checks`) with per-check run + results
 - [x] Browser P0/P1 suite evidence gate (`checks.browser`) with Playwright report import + re-run action
 - [x] Pilot roster CSV import marked `source: "import"`; labelled rehearsal seats (`source: "seed"`) excluded from evidence

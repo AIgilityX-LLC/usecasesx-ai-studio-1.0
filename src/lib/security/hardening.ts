@@ -13,7 +13,7 @@ export const SECURITY_HEADERS: Record<string, string> = {
   // Report-friendly CSP: allow self + inline styles the framework may emit.
   // script-src stays strict; style-src includes 'unsafe-inline' for Tailwind runtime.
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://fonts.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.lovable.cloud wss://*.lovable.cloud https://fonts.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
 };
 
 export function applySecurityHeaders(headers: Headers, opts?: { html?: boolean }): Headers {
