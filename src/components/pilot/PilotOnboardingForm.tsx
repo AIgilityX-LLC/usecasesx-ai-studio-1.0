@@ -67,6 +67,8 @@ export function PilotOnboardingForm() {
       });
       void queryClient.invalidateQueries({ queryKey: ["my-pilot-onboarding"] });
       void queryClient.invalidateQueries({ queryKey: ["my-pilot"] });
+      void queryClient.invalidateQueries({ queryKey: ["pilot", "portal"] });
+      void queryClient.invalidateQueries({ queryKey: ["pilot", "milestones"] });
     },
     onError: (error: unknown) =>
       toast.error("We could not save your onboarding", {

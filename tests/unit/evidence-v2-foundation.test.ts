@@ -19,9 +19,9 @@ import {
 const baseItem = (over: Partial<EvidenceItem> = {}): EvidenceItem => ({
   id: "11111111-1111-1111-1111-111111111111",
   organizationId: null,
-  workspaceId: "22222222-2222-2222-2222-222222222222",
+  workspaceId: "22222222-2222-4222-8222-222222222222",
   subjectType: "use_case",
-  subjectId: "33333333-3333-3333-3333-333333333333",
+  subjectId: "33333333-3333-4333-8333-333333333333",
   recordVersionId: null,
   kind: "link",
   label: "Baseline memo",
@@ -51,9 +51,9 @@ const baseItem = (over: Partial<EvidenceItem> = {}): EvidenceItem => ({
 describe("evidence create validation", () => {
   it("accepts a link with https URL", () => {
     const parsed = EvidenceCreateInput.parse({
-      workspaceId: "22222222-2222-2222-2222-222222222222",
+      workspaceId: "22222222-2222-4222-8222-222222222222",
       subjectType: "use_case",
-      subjectId: "33333333-3333-3333-3333-333333333333",
+      subjectId: "33333333-3333-4333-8333-333333333333",
       kind: "link",
       label: "Link",
       url: "https://example.com/a",
@@ -66,9 +66,9 @@ describe("evidence create validation", () => {
   it("rejects file evidence without storage path", () => {
     expect(() =>
       EvidenceCreateInput.parse({
-        workspaceId: "22222222-2222-2222-2222-222222222222",
+        workspaceId: "22222222-2222-4222-8222-222222222222",
         subjectType: "use_case",
-        subjectId: "33333333-3333-3333-3333-333333333333",
+        subjectId: "33333333-3333-4333-8333-333333333333",
         kind: "file",
         label: "Doc",
         confidentiality: "internal",

@@ -9,6 +9,8 @@ import { requirePlatformAdminFn } from "@/lib/admin/require-platform-admin.funct
  * Server beforeLoad + client RequireRoles — UI visibility is never the only gate.
  */
 export const Route = createFileRoute("/_app/platform-admin")({
+  // Browser-held sessions must hydrate before the role-checked server call.
+  ssr: false,
   beforeLoad: async () => {
     try {
       await requirePlatformAdminFn();

@@ -211,11 +211,11 @@ function ReadinessOverviewPage() {
               className="flex flex-wrap items-start justify-between gap-3 rounded-md border p-3"
             >
               <div className="min-w-0 space-y-1">
-                <p className="flex items-center gap-2 text-sm font-medium">
+                <div className="flex items-center gap-2 text-sm font-medium">
                   {statusIcon(item.status)}
                   {item.label}
                   {statusBadge(item.status)}
-                </p>
+                </div>
                 <p className="text-sm text-muted-foreground">{item.detail}</p>
                 <p className="text-xs text-muted-foreground">
                   {verifiedLabel(item.verifiedAt)} · recovers up to {item.leverage} points across

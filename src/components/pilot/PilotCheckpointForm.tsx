@@ -73,6 +73,8 @@ export function PilotCheckpointForm({
         description: "Thank you — this is linked to where you are in the journey.",
       });
       void queryClient.invalidateQueries({ queryKey: ["my-pilot"] });
+      void queryClient.invalidateQueries({ queryKey: ["pilot", "portal"] });
+      void queryClient.invalidateQueries({ queryKey: ["pilot", "milestones"] });
     },
     onError: (error: unknown) =>
       toast.error("Could not record your answer", {
