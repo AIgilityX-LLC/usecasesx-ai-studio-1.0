@@ -24,7 +24,16 @@ interface Props {
   adminUrl?: string | null;
 }
 
-const Email = ({ fullName, workEmail, organization, roleTitle, sector, goals, requestedAt, adminUrl }: Props) => (
+const Email = ({
+  fullName,
+  workEmail,
+  organization,
+  roleTitle,
+  sector,
+  goals,
+  requestedAt,
+  adminUrl,
+}: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>New pilot application — review required</Preview>
@@ -33,8 +42,8 @@ const Email = ({ fullName, workEmail, organization, roleTitle, sector, goals, re
         <Text style={brand}>UseCasesX™ by AIgilityX™</Text>
         <Heading style={heading}>New pilot application</Heading>
         <Text style={text}>
-          A new lead applied for the UseCasesX pilot. Review and approve or decline in the
-          Pilot Applications queue.
+          A new lead applied for the UseCasesX pilot. Review and approve or decline in the Pilot
+          Applications queue.
         </Text>
         <Section style={refBox}>
           <Text style={refLabel}>Requester</Text>
@@ -53,8 +62,18 @@ const Email = ({ fullName, workEmail, organization, roleTitle, sector, goals, re
               <Text style={refValue}>{roleTitle}</Text>
             </>
           ) : null}
-          {sector ? (<><Text style={refLabel}>Sector</Text><Text style={refValue}>{sector}</Text></>) : null}
-          {goals ? (<><Text style={refLabel}>Goals</Text><Text style={text}>{goals}</Text></>) : null}
+          {sector ? (
+            <>
+              <Text style={refLabel}>Sector</Text>
+              <Text style={refValue}>{sector}</Text>
+            </>
+          ) : null}
+          {goals ? (
+            <>
+              <Text style={refLabel}>Goals</Text>
+              <Text style={text}>{goals}</Text>
+            </>
+          ) : null}
           {requestedAt ? (
             <>
               <Text style={refLabel}>Requested at</Text>

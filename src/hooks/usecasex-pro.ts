@@ -483,14 +483,14 @@ export function useUseCaseXPro() {
         targetQuarter?: string;
         visibility?: PortfolioVisibility;
         reviewCadence?: ReviewCadence;
-      }) => createPortfolioM.mutate(input),
+      }) => createPortfolioM.mutateAsync(input),
       renamePortfolio: (id: string, name: string) =>
         updatePortfolioM.mutate({ id, patch: { name } }),
       updatePortfolio: (id: string, patch: Partial<Portfolio> & { markReviewed?: boolean }) =>
         updatePortfolioM.mutateAsync({ id, patch }),
       deletePortfolio: (id: string) => deletePortfolioM.mutate(id),
       addToPortfolio: (portfolioId: string, slug: string) =>
-        addToPortfolioM.mutate({ portfolioId, slug }),
+        addToPortfolioM.mutateAsync({ portfolioId, slug }),
       addUseCasesToPortfolio: (portfolioId: string, useCaseIds: string[]) =>
         addManyToPortfolioM.mutateAsync({ portfolioId, useCaseIds }),
       removeUseCasesFromPortfolio: (portfolioId: string, useCaseIds: string[]) =>

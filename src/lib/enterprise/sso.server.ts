@@ -94,9 +94,7 @@ export async function discoverSsoByEmail(
 
   const { data, error } = await admin
     .from("organization_sso_configs")
-    .select(
-      "organization_id, protocol, provider_slug, allowed_domains, organizations(name)",
-    )
+    .select("organization_id, protocol, provider_slug, allowed_domains, organizations(name)")
     .eq("enabled", true)
     .is("deleted_at", null)
     .contains("allowed_domains", [domain])

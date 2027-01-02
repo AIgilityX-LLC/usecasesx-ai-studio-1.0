@@ -671,6 +671,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function CreatePortfolioDialog({ onCreate }: { onCreate: Store["createPortfolio"] }) {
   const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [name, setName] = useState("");
   const [type, setType] = useState<PortfolioType>("Custom Portfolio");
   const [objective, setObjective] = useState("");
@@ -756,22 +757,29 @@ function CreatePortfolioDialog({ onCreate }: { onCreate: Store["createPortfolio"
         </div>
         <DialogFooter>
           <Button
-            disabled={!name.trim()}
-            onClick={() => {
-              onCreate({
-                name: name.trim(),
-                type,
-                objective: objective.trim() || undefined,
-                visibility,
-                reviewCadence: cadence,
-              });
-              toast.success("Portfolio created");
-              setName("");
-              setObjective("");
-              setOpen(false);
+            disabled={!name.trim() || saving}
+            onClick={async () => {
+              setSaving(true);
+              try {
+                await onCreate({
+                  name: name.trim(),
+                  type,
+                  objective: objective.trim() || undefined,
+                  visibility,
+                  reviewCadence: cadence,
+                });
+                toast.success("Portfolio created");
+                setName("");
+                setObjective("");
+                setOpen(false);
+              } catch {
+                toast.error("Could not create the portfolio. Your details are kept; try again.");
+              } finally {
+                setSaving(false);
+              }
             }}
           >
-            Create portfolio
+            {saving ? "Creating…" : "Create portfolio"}
           </Button>
         </DialogFooter>
       </DialogContent>

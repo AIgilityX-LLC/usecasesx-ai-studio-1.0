@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
+import { toast } from "sonner";
 import { useSupabaseSession } from "@/hooks/useSupabaseSession";
 import { PageHero } from "@/components/usecasex/PageHero";
 import type { UseCaseContent } from "@/lib/domain/saved-use-cases.repository";
@@ -455,6 +456,7 @@ function AddToPortfolioDialog({
 }) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string>("");
+  const [saving, setSaving] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -494,15 +496,22 @@ function AddToPortfolioDialog({
             Cancel
           </Button>
           <Button
-            disabled={!selected}
-            onClick={() => {
+            disabled={!selected || saving}
+            onClick={async () => {
               if (!selected) return;
-              store.addToPortfolio(selected, slug);
-              trackCTAEvent("use_case_added_to_portfolio", { slug, portfolioId: selected });
-              setOpen(false);
+              setSaving(true);
+              try {
+                await store.addToPortfolio(selected, slug);
+                trackCTAEvent("use_case_added_to_portfolio", { slug, portfolioId: selected });
+                setOpen(false);
+              } catch {
+                toast.error("Could not add the use case to this portfolio. Try again.");
+              } finally {
+                setSaving(false);
+              }
             }}
           >
-            Add
+            {saving ? "Adding…" : "Add"}
           </Button>
         </DialogFooter>
       </DialogContent>
